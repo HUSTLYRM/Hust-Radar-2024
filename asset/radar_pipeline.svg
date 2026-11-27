@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 540" role="img" aria-labelledby="title desc">
+  <title id="title">雷达感知与决策流程</title>
+  <desc id="desc">相机检测结果参与框内点云提取，车辆身份与三维定位结果经状态管理，与裁判系统信息共同用于决策和通信。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+    <style>
+      .title { font: 700 28px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif; fill: #172033; }
+      .lane { font: 700 16px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif; fill: #64748b; }
+      .label { font: 700 20px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif; fill: #172033; }
+      .small { font: 400 16px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif; fill: #526174; }
+    </style>
+  </defs>
+  <rect width="1400" height="540" fill="#f7f9fc"/>
+  <rect x="28" y="24" width="1344" height="492" rx="22" fill="#ffffff" stroke="#dce4ee" stroke-width="2"/>
+  <text x="68" y="70" class="title">雷达感知与决策流程</text>
+  <text x="68" y="135" class="lane">图像链路</text>
+  <text x="68" y="275" class="lane">点云链路</text>
+  <text x="68" y="418" class="lane">状态与输出</text>
+  <g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M280 181 H325"/>
+    <path d="M560 181 H605"/>
+    <path d="M840 181 H885"/>
+    <path d="M280 321 H325"/>
+    <path d="M560 321 H605"/>
+    <path d="M840 321 H885"/>
+    <path d="M975 217 V250 H722 V285"/>
+    <path d="M560 389 V432"/>
+    <path d="M1247 217 V405 H930 V432"/>
+    <path d="M755 461 H800"/>
+    <path d="M1060 461 H1105"/>
+  </g>
+  <g fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1100 217 V235 H1145 V389 H560"/>
+    <path d="M1005 357 V389"/>
+  </g>
+  <rect x="55" y="145" width="225" height="72" rx="14" fill="#edf5ff" stroke="#9bc5f5" stroke-width="2"/>
+  <text x="167.5" y="176.0" class="label" text-anchor="middle">工业相机 / 视频帧</text>
+  <text x="167.5" y="199.0" class="small" text-anchor="middle">目标图像</text>
+  <rect x="325" y="145" width="235" height="72" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="442.5" y="176.0" class="label" text-anchor="middle">检测与追踪</text>
+  <text x="442.5" y="199.0" class="small" text-anchor="middle">YOLO + ByteTrack</text>
+  <rect x="605" y="145" width="235" height="72" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="722.5" y="176.0" class="label" text-anchor="middle">ROI 分类</text>
+  <text x="722.5" y="199.0" class="small" text-anchor="middle">车辆编号与轨迹投票</text>
+  <rect x="885" y="145" width="240" height="72" rx="14" fill="#eef2ff" stroke="#b7c2f4" stroke-width="2"/>
+  <text x="1005.0" y="176.0" class="label" text-anchor="middle">检测结果</text>
+  <text x="1005.0" y="199.0" class="small" text-anchor="middle">车辆编号、检测框、追踪 ID</text>
+  <rect x="1165" y="145" width="165" height="72" rx="14" fill="#fff7ed" stroke="#f2bd79" stroke-width="2"/>
+  <text x="1247.5" y="176.0" class="label" text-anchor="middle">裁判系统</text>
+  <text x="1247.5" y="199.0" class="small" text-anchor="middle">比赛状态</text>
+  <rect x="55" y="285" width="225" height="72" rx="14" fill="#edf9f2" stroke="#9ed7b3" stroke-width="2"/>
+  <text x="167.5" y="316.0" class="label" text-anchor="middle">Livox Mid-70</text>
+  <text x="167.5" y="339.0" class="small" text-anchor="middle">ROS 点云</text>
+  <rect x="325" y="285" width="235" height="72" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="442.5" y="316.0" class="label" text-anchor="middle">点云队列</text>
+  <text x="442.5" y="339.0" class="small" text-anchor="middle">距离过滤、坐标转换</text>
+  <rect x="605" y="285" width="235" height="72" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="722.5" y="316.0" class="label" text-anchor="middle">检测框内点云</text>
+  <text x="722.5" y="339.0" class="small" text-anchor="middle">图像投影与框内提取</text>
+  <rect x="885" y="285" width="240" height="72" rx="14" fill="#eef2ff" stroke="#b7c2f4" stroke-width="2"/>
+  <text x="1005.0" y="316.0" class="label" text-anchor="middle">聚类与目标位置</text>
+  <text x="1005.0" y="339.0" class="small" text-anchor="middle">降采样、DBSCAN、中心点</text>
+  <rect x="365" y="432" width="390" height="59" rx="14" fill="#eef2ff" stroke="#b7c2f4" stroke-width="2"/>
+  <text x="560.0" y="468.5" class="label" text-anchor="middle">坐标变换与 CarList 状态管理</text>
+  <rect x="800" y="432" width="260" height="59" rx="14" fill="#edf9f2" stroke="#9ed7b3" stroke-width="2"/>
+  <text x="930.0" y="468.5" class="label" text-anchor="middle">Messager 决策</text>
+  <rect x="1105" y="432" width="225" height="59" rx="14" fill="#fff1f2" stroke="#f0a3ae" stroke-width="2"/>
+  <text x="1217.5" y="468.5" class="label" text-anchor="middle">输出通信</text>
+</svg>
